@@ -28,7 +28,7 @@ else
 fi
 
 REPO_URL="https://github.com/Polo2010/RNS-E-Hudiy.git"
-BRANCH="rns-e_canbus_key_enhancements"
+BRANCH="feature/rns-e_canbus_key_enhancements"
 
 # Define Config Paths
 CONFIG_TXT="/boot/firmware/config.txt"
