@@ -278,7 +278,7 @@ def handle_source_message(msg, state):
     
     current_mode_byte = data[3]
     rnse_current_onoff_byte = data[0]
-    is_pi_active = (current_mode_byte == CONFIG.get('tv_mode_id') and rnse_current_onoff_byte == CONFIG.get('rnse_on_identifier'))
+    is_pi_active = (current_mode_byte == CONFIG.get('tv_mode_id') and rnse_current_onoff_byte == CONFIG.get('rnse_on_id'))
 
     if is_pi_active != state.is_pi_source_active:
         state.is_pi_source_active = is_pi_active
