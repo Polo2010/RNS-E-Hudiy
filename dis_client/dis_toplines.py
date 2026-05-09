@@ -29,6 +29,7 @@ def load_config_with_fallbacks(config_path='/home/pi/config.json'):
         "id_line1": 0x265,
         "id_line2": 0x267,
         "tv_mode_identifier": 0x37,
+        "rnse_on_identifier": 0x83,
         "layout_line1": "{title}",
         "layout_line2": "{source_label}",
         "align_line1": "center",
@@ -57,7 +58,8 @@ def load_config_with_fallbacks(config_path='/home/pi/config.json'):
         config["id_line2"] = int(can_ids.get("fis_line2", hex(config["id_line2"])), 16)
         
         config["tv_mode_identifier"] = int(raw.get("source_data", {}).get("tv_mode_identifier", hex(config["tv_mode_identifier"])), 16)
-        
+        config["rnse_on_identifier"] = int(raw.get("source_data", {}).get("rnse_on_identifier", hex(config["rnse_on_identifier"])), 16)
+
         fis_cfg = raw.get("features", {}).get("fis_display", {})
         config["layout_line1"] = fis_cfg.get("layout_line1", config["layout_line1"])
         config["layout_line2"] = fis_cfg.get("layout_line2", config["layout_line2"])
@@ -212,7 +214,7 @@ def main():
             if msg is None: continue
                 
             if msg.arbitration_id == CONFIG['id_source'] and msg.dlc >= 4:
-                is_active = (msg.data[3] == CONFIG['tv_mode_identifier'])
+                is_active = (msg.data[3] == CONFIG['tv_mode_identifier'] and msg.data[0] == CONFIG['rnse_on_identifier'])
                 if is_active != state.is_tv_mode:
                     state.is_tv_mode = is_active
 

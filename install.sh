@@ -27,8 +27,8 @@ else
     REAL_HOME="/home/$REAL_USER"
 fi
 
-REPO_URL="https://github.com/korni92/RNS-E-Hudiy.git"
-BRANCH="main"
+REPO_URL="https://github.com/Polo2010/RNS-E-Hudiy.git"
+BRANCH="rns-e_canbus_key_enhancements"
 
 # Define Config Paths
 CONFIG_TXT="/boot/firmware/config.txt"

@@ -100,6 +100,7 @@ def load_and_initialize_config(config_path='/home/pi/config.json'):
             'mfsw_release_cmds': [int(v, 16) for v in key_maps['mfsw_commands']['release']],
             'mfsw_map': {k: parse_key(v) for k, v in key_maps['mfsw'].items()},
             'tv_mode_id': int(source_data['tv_mode_identifier'], 16),
+            'rnse_on_id': int(source_data['rnse_on_identifier'], 16),
             'play_key': parse_key(source_data['play_key']),
             'pause_key': parse_key(source_data['pause_key']),
             'cooldown': thresholds['cooldown_period'],
@@ -276,7 +277,8 @@ def handle_source_message(msg, state):
     data = bytes.fromhex(msg['data_hex'])
     
     current_mode_byte = data[3]
-    is_pi_active = (current_mode_byte == CONFIG.get('tv_mode_id'))
+    rnse_current_onoff_byte = data[0]
+    is_pi_active = (current_mode_byte == CONFIG.get('tv_mode_id') and rnse_current_onoff_byte == CONFIG.get('rnse_on_identifier'))
 
     if is_pi_active != state.is_pi_source_active:
         state.is_pi_source_active = is_pi_active

@@ -10,10 +10,10 @@
   "can_ids": {
     "light_status": "0x635",
     "time_data": "0x623",
-    "ignition_status": "0x271",
+    "ignition_status": "0x2C3",
     "tv_presence": "0x602",
-    "fis_line1": "0x265",
-    "fis_line2": "0x267",
+    "fis_line1": "0x363",
+    "fis_line2": "0x365",
     "media_status": "0x6C1",
     "nav_status": "0x6C0",
     "mmi": "0x461",
@@ -57,7 +57,7 @@
     "mfsw_controls": true,
     "system_actions": true,
     "light_sensor_installed": true,
-    "car_time_zone": "Europe/Berlin",
+    "car_time_zone": "Europe/London",
     "debug_mode": false,
     "carpihat": {
       "enabled": true,
@@ -65,7 +65,7 @@
     }
   },
   "thresholds": {
-    "cooldown_period": 0.2,
+    "cooldown_period": 0.05,
     "long_press_message_count": 5,
     "extended_long_press_message_count": 30,
     "shutdown_delay_ignition_off_seconds": 900,
@@ -124,12 +124,13 @@
     "mfsw": {
       "scroll_up": "KEY_VOLUMEUP",
       "scroll_down": "KEY_VOLUMEDOWN",
-      "mode_short": "KEY_ENTER",
+      "mode_short": "KEY_B",
       "mode_long": "KEY_NEXTSONG"
     }
   },
   "source_data": {
      "tv_mode_identifier": "0x37",
+     "rnse_on_identifier": "0x83",
      "play_key": "KEY_X",
      "pause_key": "KEY_C"
   }
